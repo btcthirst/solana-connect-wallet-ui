@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧬 Solana Connect Wallet UI
 
-## Getting Started
+Простий та ефективний веб-додаток на **Next.js** для підключення гаманців Solana та перегляду інформації про акаунт у режимі реального часу.
 
-First, run the development server:
+---
 
+## 🚀 Основні можливості
+
+- **🔗 Підключення гаманця**: Підтримка Phantom та інших гаманців через `@solana/wallet-adapter`.
+- **💰 Баланс у SOL**: Автоматичне отримання та відображення балансу з точністю до 4 знаків.
+- **🔄 Live-оновлення**: Баланс оновлюється миттєво при зміні стану акаунта в мережі (через WebSocket підписку).
+- **📡 Індикатор мережі**: Відображення поточної мережі (Devnet, Mainnet тощо) з візуальним індикатором підключення.
+- **📋 Копіювання адреси**: Швидке копіювання публічного ключа в буфер обміну.
+- **⌛ UX стани**: Анімований лоадер під час підключення та можливість скидання стану при затримах.
+- **🌓 Dark Mode**: Повна підтримка темної та світлої тем.
+
+---
+
+## 🛠 Стек технологій
+
+| Технологія | Використання |
+|------------|--------------|
+| **Next.js 15+** | Фреймворк (App Router) |
+| **Solana Web3.js** | Взаємодія з блокчейном Solana |
+| **Solana Wallet Adapter** | Інтерфейс підключення гаманців |
+| **Tailwind CSS 4** | Стилізація інтерфейсу |
+| **TypeScript** | Типізація та стабільність коду |
+
+---
+
+## 📦 Швидкий старт
+
+### 1. Встановлення залежностей
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Запуск локально
+```bash
+npm run dev
+```
+Відкрийте [http://localhost:3000](http://localhost:3000) у вашому браузері.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Збірка для продакшну
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📂 Структура проєкту
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+app/
+├── components/
+│   ├── Providers.tsx   # Провайдери контексту (Wallet, Connection)
+│   └── WalletPanel.tsx # Основна логіка та інтерфейс гаманця 💡
+├── layout.tsx          # Кореневий макет
+├── page.tsx            # Головна сторінка
+└── globals.css         # Глобальні стилі та Tailwind
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ⚙️ Налаштування мережі
 
-## Deploy on Vercel
+За замовчуванням додаток налаштований на **Devnet**. Ви можете змінити мережу у файлі `app/components/Providers.tsx`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```typescript
+const network = WalletAdapterNetwork.Devnet; // змініть на Mainnet-beta для реальних токенів
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## ✅ Definition of Done
+- Баланс оновлюється без перезавантаження сторінки.
+- Відсутні витоки пам'яті (всі WebSocket підписки очищуються при анмаунті).
+- Повністю адаптивний та сучасний інтерфейс.
